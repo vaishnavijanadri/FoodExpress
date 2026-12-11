@@ -1,0 +1,32 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: foodexpress-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: foodexpress
+  template:
+    metadata:
+      labels:
+        app: foodexpress
+    spec:
+      containers:
+        - name: foodexpress
+          image: foodexpress:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8087
+          env:
+            - name: DB_URL
+              value: "jdbc:mysql://host.docker.internal:3306/food_ordering_db"
+            - name: DB_USERNAME
+              value: "root"
+            - name: DB_PASSWORD
+              value: ""
+            - name: ADMIN_USERNAME
+              value: "admin"
+            - name: ADMIN_PASSWORD
+              value: "Admin@123"
