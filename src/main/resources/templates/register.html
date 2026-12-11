@@ -5,9 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Customer Registration - FoodExpress</title>
-
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
@@ -15,7 +13,6 @@
 
 <header>
     <h2>FoodExpress</h2>
-
     <nav>
         <a href="/">Home</a>
         <a href="/menu">Menu</a>
@@ -33,20 +30,20 @@
 
     <form action="/register" method="post">
 
-        <label>Full Name</label>
-        <input type="text" name="name"
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name"
                placeholder="Enter your full name" required>
 
-        <label>Email Address</label>
-        <input type="email" name="email"
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email"
                placeholder="Enter your email" required>
 
-        <label>Phone Number</label>
-        <input type="tel" name="phone"
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone"
                placeholder="Enter your phone number" required>
 
-        <label>Password</label>
-        <input type="password" name="password"
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password"
                placeholder="Create a password" required>
 
         <button type="submit">Register</button>
