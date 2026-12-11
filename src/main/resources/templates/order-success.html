@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful - FoodExpress</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>FoodExpress</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/menu">Menu</a>
+        <a href="/cart">My Cart</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Order Placed Successfully!</h1>
+    <p>Thank you for ordering with FoodExpress.</p>
+</section>
+
+<section class="register-container">
+
+    <h2>Order Confirmation</h2>
+
+    <p>
+        Order ID:
+        <strong th:text="${order.id}"></strong>
+    </p>
+
+    <h3>Ordered Items</h3>
+
+    <div th:each="item : ${order.items}" class="food-card">
+
+        <h3 th:text="${item.foodName}"></h3>
+
+        <p>
+            Price:
+            ₹<span th:text="${item.price}"></span>
+        </p>
+
+        <p>
+            Quantity:
+            <span th:text="${item.quantity}"></span>
+        </p>
+
+        <p>
+            Subtotal:
+            ₹<span th:text="${item.price * item.quantity}"></span>
+        </p>
+
+    </div>
+
+    <h3>
+        Total Amount:
+        ₹<strong th:text="${order.totalAmount}"></strong>
+    </h3>
+
+    <p>
+        Order Status:
+        <strong th:text="${order.status}"></strong>
+    </p>
+	<div class="order-details">
+	    <h3>Delivery Address</h3>
+	    <p th:text="${order.deliveryAddress}"></p>
+	</div>
+
+    <p>Your food order has been received!</p>
+
+    <a href="/menu">
+        <button type="button">Order More Food</button>
+    </a>
+
+    <a href="/orders">
+        <button type="button">View My Orders</button>
+    </a>
+
+</section>
+
+<script>
+    // Clear cart after successful order placement
+    localStorage.removeItem("cart");
+</script>
+
+</body>
+</html>

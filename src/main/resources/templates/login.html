@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Login - FoodExpress</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>FoodExpress</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/menu">Menu</a>
+        <a href="/cart">My Cart</a>
+        <a href="/register">Register</a>
+        <a href="/login">Login</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Welcome Back!</h1>
+    <p>Login to your FoodExpress account.</p>
+</section>
+
+<section class="register-container">
+
+    <form action="/login" method="post">
+
+        <label>Email Address</label>
+
+        <input type="email"
+               name="email"
+               placeholder="Enter your email"
+               required>
+
+        <label>Password</label>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter your password"
+               required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p th:if="${message}" th:text="${message}"></p>
+
+    <p>Don't have an account?
+        <a href="/register">Register here</a>
+    </p>
+
+</section>
+
+</body>
+</html>

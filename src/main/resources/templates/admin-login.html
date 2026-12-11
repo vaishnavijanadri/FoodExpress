@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - FoodExpress</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>FoodExpress Admin</h2>
+    <nav>
+        <a href="/">Home</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Admin Login</h1>
+    <p>Login to manage customer orders.</p>
+</section>
+
+<section class="register-container">
+
+    <h2>Administrator Login</h2>
+
+    <form action="/admin/login" method="post">
+
+        <label>Username</label>
+        <input type="text" name="username"
+               placeholder="Enter admin username" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               placeholder="Enter admin password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p th:if="${message}" th:text="${message}"
+       style="color: red;"></p>
+
+</section>
+
+</body>
+</html>

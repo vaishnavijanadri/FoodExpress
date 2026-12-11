@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Ordering System</title>
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+<header>
+    <h2>FoodExpress</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/menu">Menu</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+        <a href="/admin/login">Admin Login</a>
+    </nav>
+</header>
+
+
+<section class="hero">
+
+    <h1>Delicious Food, Delivered Fast!</h1>
+
+    <p>Order your favourite meals from the comfort of your home.</p>
+
+    <div th:if="${session.loggedInUser != null}">
+
+        <h2>
+            Welcome, <span th:text="${session.loggedInUser.name}"></span>!
+        </h2>
+
+        <p>You are successfully logged in.</p>
+
+        <a href="/logout">
+            <button>Logout</button>
+        </a>
+
+    </div>
+
+    <div th:if="${session.loggedInUser == null}">
+
+        <a href="/login">
+            <button>Login</button>
+        </a>
+
+        <a href="/register">
+            <button>Register</button>
+        </a>
+
+    </div>
+
+    <a href="/menu">
+        <button>Explore Food</button>
+    </a>
+
+</section>
+
+
+</html>

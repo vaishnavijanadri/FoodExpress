@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - FoodExpress</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>FoodExpress</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/menu">Menu</a>
+        <a href="/cart">My Cart</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>My Orders</h1>
+    <p>View your previous food orders.</p>
+</section>
+
+<section class="cart-container">
+
+    <div th:if="${#lists.isEmpty(orders)}">
+        <p>You have not placed any orders yet.</p>
+    </div>
+
+    <div th:each="order : ${orders}" class="food-card">
+
+        <h2>
+            Order #<span th:text="${order.id}"></span>
+        </h2>
+
+        <h3>Ordered Items</h3>
+
+        <div th:each="item : ${order.items}">
+
+            <h4 th:text="${item.foodName}"></h4>
+
+            <p>
+                Price: ₹<span th:text="${item.price}"></span>
+            </p>
+
+            <p>
+                Quantity: <span th:text="${item.quantity}"></span>
+            </p>
+
+            <p>
+                Subtotal:
+                ₹<span th:text="${item.price * item.quantity}"></span>
+            </p>
+
+        </div>
+
+        <hr>
+
+        <p>
+            Total Amount:
+            ₹<strong th:text="${order.totalAmount}"></strong>
+        </p>
+
+        <p>
+            Current Order Status:
+            <strong th:text="${order.status}"></strong>
+        </p>
+
+        <!-- Order Tracking -->
+
+        <div class="order-tracking">
+
+            <div>
+                <span th:text="${order.status == 'PLACED' ? '🟢' : '✓'}"></span>
+                <p>Placed</p>
+            </div>
+
+            <div>
+                <span th:text="${order.status == 'CONFIRMED' ? '🟢' : (order.status == 'PLACED' ? '⚪' : '✓')}"></span>
+                <p>Confirmed</p>
+            </div>
+
+            <div>
+                <span th:text="${order.status == 'PREPARING' ? '🟢' : (#strings.equals(order.status, 'PLACED') or #strings.equals(order.status, 'CONFIRMED') ? '⚪' : '✓')}"></span>
+                <p>Preparing</p>
+            </div>
+
+            <div>
+                <span th:text="${order.status == 'OUT_FOR_DELIVERY' ? '🟢' : (order.status == 'DELIVERED' ? '✓' : '⚪')}"></span>
+                <p>Out for Delivery</p>
+            </div>
+
+            <div>
+                <span th:text="${order.status == 'DELIVERED' ? '🟢' : '⚪'}"></span>
+                <p>Delivered</p>
+            </div>
+
+        </div>
+
+        <!-- Delivery Address -->
+
+        <h3>Delivery Address</h3>
+        <p th:text="${order.deliveryAddress}"></p>
+
+        <p>
+            Date:
+            <span th:text="${order.orderDate}"></span>
+        </p>
+
+    </div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Orders - FoodExpress</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>FoodExpress Admin</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/admin/orders">Manage Orders</a>
+        <a href="/admin/logout">Logout</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Manage Customer Orders</h1>
+    <p>View orders and update their delivery status.</p>
+</section>
+
+<section class="cart-container">
+
+    <div th:if="${#lists.isEmpty(orders)}">
+        <p>No customer orders found.</p>
+    </div>
+
+    <div th:each="order : ${orders}" class="food-card">
+
+        <h2>
+            Order #<span th:text="${order.id}"></span>
+        </h2>
+
+        <p>
+            Customer:
+            <span th:text="${order.user.name}"></span>
+        </p>
+
+        <p>
+            Total Amount:
+            ₹<span th:text="${order.totalAmount}"></span>
+        </p>
+
+        <p>
+            Current Status:
+            <strong th:text="${order.status}"></strong>
+        </p>
+
+        <!-- Delivery Address -->
+
+        <h3>Delivery Address</h3>
+        <p th:text="${order.deliveryAddress}"></p>
+
+        <h3>Ordered Items</h3>
+
+        <div th:each="item : ${order.items}">
+
+            <p>
+                <span th:text="${item.foodName}"></span>
+                -
+                ₹<span th:text="${item.price}"></span>
+                ×
+                <span th:text="${item.quantity}"></span>
+            </p>
+
+        </div>
+
+        <!-- Update Order Status -->
+
+        <form action="/admin/update-status" method="post">
+
+            <input type="hidden"
+                   name="orderId"
+                   th:value="${order.id}">
+
+            <label>Update Order Status:</label>
+
+            <select name="status" required>
+
+                <option value="PLACED">PLACED</option>
+                <option value="CONFIRMED">CONFIRMED</option>
+                <option value="PREPARING">PREPARING</option>
+                <option value="OUT_FOR_DELIVERY">OUT FOR DELIVERY</option>
+                <option value="DELIVERED">DELIVERED</option>
+
+            </select>
+
+            <button type="submit">Update Status</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+</body>
+</html>

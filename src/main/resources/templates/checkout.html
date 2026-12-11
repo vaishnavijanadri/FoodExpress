@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - FoodExpress</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>FoodExpress</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/menu">Menu</a>
+        <a href="/cart">My Cart</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Checkout</h1>
+    <p>Review your order before confirming.</p>
+</section>
+
+<section class="cart-container">
+
+    <div id="checkout-items"></div>
+
+    <h2 id="checkout-total">Total: ₹0</h2>
+
+
+	<form action="/place-order" method="post"
+	      onsubmit="return prepareOrder()">
+
+	    <h2>Delivery Details</h2>
+
+	    <label for="deliveryAddress">Delivery Address:</label>
+
+	    <textarea
+	        id="deliveryAddress"
+	        name="deliveryAddress"
+	        placeholder="Enter your complete delivery address"
+	        rows="4"
+	        required>
+	    </textarea>
+
+	    <input type="hidden"
+	           id="cartItemsJson"
+	           name="cartItemsJson">
+
+	    <button type="submit">Place Order</button>
+
+	</form>
+
+
+</section>
+
+<script>
+
+// Display cart items
+function displayCheckout() {
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let container = document.getElementById("checkout-items");
+
+    let total = 0;
+
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+        container.innerHTML = "<p>Your cart is empty!</p>";
+    }
+
+    cart.forEach(item => {
+
+        let subtotal = item.price * item.quantity;
+
+        total += subtotal;
+
+        container.innerHTML += `
+            <div class="food-card">
+                <h2>${item.name}</h2>
+                <p>Price: ₹${item.price}</p>
+                <p>Quantity: ${item.quantity}</p>
+                <h3>Subtotal: ₹${subtotal}</h3>
+            </div>
+        `;
+    });
+
+    document.getElementById("checkout-total").innerText =
+        "Total: ₹" + total;
+}
+
+
+// Prepare order and send food names and quantities
+function prepareOrder() {
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return false;
+    }
+
+    let cartItems = cart.map(item => ({
+        foodName: item.name,
+        quantity: item.quantity
+    }));
+
+    document.getElementById("cartItemsJson").value =
+        JSON.stringify(cartItems);
+
+    return true;
+}
+
+displayCheckout();
+
+</script>
+
+</body>
+</html>

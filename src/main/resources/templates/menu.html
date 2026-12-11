@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Menu - FoodExpress</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>FoodExpress</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/menu">Menu</a>
+        <a href="#">Login</a>
+        <a href="#">Register</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Our Food Menu</h1>
+    <p>Choose your favourite food!</p>
+</section>
+
+<section class="menu-container">
+
+    <div class="food-card">
+        <img src="/images/burger.jpg" alt="Veg Burger">
+        <h2>Veg Burger</h2>
+        <p>Delicious vegetable burger</p>
+        <h3>₹99</h3>
+        <button onclick="addToCart('Veg Burger', 99)">Add to Cart</button>
+    </div>
+
+    <div class="food-card">
+        <img src="/images/pizza.jpg" alt="Pizza">
+        <h2>Pizza</h2>
+        <p>Cheesy and tasty pizza</p>
+        <h3>₹199</h3>
+        <button onclick="addToCart('Pizza', 199)">Add to Cart</button>
+    </div>
+
+    <div class="food-card">
+        <img src="/images/biryani.jpg" alt="Paneer Biryani">
+        <h2>Paneer Biryani</h2>
+        <p>Delicious paneer biryani</p>
+        <h3>₹149</h3>
+        <button onclick="addToCart('Paneer Biryani', 149)">Add to Cart</button>
+    </div>
+
+    <div class="food-card">
+        <img src="/images/fries.jpg" alt="French Fries">
+        <h2>French Fries</h2>
+        <p>Crispy golden fries</p>
+        <h3>₹79</h3>
+        <button onclick="addToCart('French Fries', 79)">Add to Cart</button>
+    </div>
+
+</section>
+
+<!-- JavaScript connection -->
+<script src="/js/cart.js"></script>
+
+</body>
+</html>
