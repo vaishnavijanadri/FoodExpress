@@ -22,7 +22,7 @@ public class RegistrationController {
 
     @GetMapping("/register")
     public String showRegistrationPage(Model model) {
-        model.addAttribute("user", new RegistrationRequest());
+    	model.addAttribute("user", new RegistrationRequest("", "", "", ""));
         return "register";
     }
 
@@ -31,10 +31,10 @@ public class RegistrationController {
             @ModelAttribute RegistrationRequest request, Model model) {
 
         User user = new User(
-                request.getName(),
-                request.getEmail(),
-                request.getPassword(),
-                request.getPhone()
+        		request.name(),
+        		request.email(),
+        		request.password(),
+        		request.phone()
         );
 
         String result = userService.registerUser(user);
